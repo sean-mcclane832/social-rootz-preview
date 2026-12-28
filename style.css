@@ -1,0 +1,156 @@
+/* The Social Leaf is above ground; this is underneath. Everything follows the logo:
+   solid and hollow lettering, hollow roots (roots.js), and its leaf green. */
+/* The ground changes as you go down, like soil layers, and turns green when you come back up.
+   All from the two brands: black, The Social Leaf's brown (#9c6b40) and the leaf green, kept dark enough to read on. */
+.loam { --ground: #21140c; }
+.soil { --ground: #38210f; }
+.clay { --ground: #532f16; }
+.ochre { --ground: #75451f; }
+.forest { --ground: #0f2b18; }
+.leafy, footer { --ground: #1a4a26; }
+
+:root { --bg: #000; --ground: #000; --text: #dedbd2; --cream: #eeebe2; --leaf: #529e43; --leaf-text: #7cc56d; --bar: 72px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.3rem/1.4 "League Spartan", "Century Gothic", sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--leaf-text); text-underline-offset: .2em; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--leaf-text); outline-offset: 3px; }
+body:focus { outline: none; }
+h1 { margin: 0; }
+h2 { font-size: clamp(2.7rem, 5.6vw, 4.6rem); line-height: .94; font-weight: 700; letter-spacing: -.035em; color: #fff; margin: 0 0 .5em; text-wrap: balance; }
+p { margin: 0 0 1.1em; max-width: 36ch; text-wrap: pretty; }
+[id] { scroll-margin-top: var(--bar); }
+
+/* Hollow line, as in ROOTZ: cream outline painted first, then the background color on top */
+.hollow { color: var(--ground); -webkit-text-stroke: .085em var(--cream); paint-order: stroke fill; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; font-size: .84em; line-height: 1.04; }
+h2 .hollow { display: block; margin-top: .16em; }
+h2.hollow { font-size: clamp(2.3rem, 4.7vw, 3.9rem); }
+
+.skip { position: fixed; left: 12px; top: -60px; z-index: 9; background: #fff; color: #000; padding: 10px 14px; }
+.skip:focus { top: 12px; }
+.bar { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--bar); padding: 0 32px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
+.bar-logo { opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.past-hero .bar-logo { opacity: 1; visibility: visible; }
+.bar-logo img { width: 88px; height: 54px; object-fit: cover; }
+.bar nav { display: flex; align-items: center; gap: 30px; margin-left: auto; font-size: 1.1rem; }
+.bar nav a:not(.btn) { color: #fff; text-decoration: none; padding: 9px 0 5px; }
+.bar nav a:not(.btn):hover { color: var(--leaf-text); }
+
+.btn { display: inline-block; background: var(--leaf); color: #000; border: 2px solid var(--leaf); padding: 14px 24px 11px; font: inherit; font-size: 1.15rem; font-weight: 600; line-height: 1.1; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #fff; border-color: #fff; color: #000; }
+.btn.dark { background: #000; border-color: #000; color: #fff; }
+.btn.dark:hover { background: #fff; border-color: #fff; color: #000; }
+
+.ground { position: relative; overflow: hidden; }
+.roots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#root-lines path { fill: var(--cream); stroke: var(--cream); stroke-linejoin: round; }
+#root-cores path { fill: var(--bg); }
+.leaf { fill: var(--leaf); }
+.stem { fill: none; stroke: var(--leaf); stroke-width: 3.8; stroke-linecap: round; }
+/* Sprouts on the roots: the stem grows, then the leaves unfold */
+.sprout .leaf { transform: scale(0); transition: transform .7s cubic-bezier(.2, 1.15, .4, 1); }
+.sprout .leaf:first-child { transform-origin: 38px -50px; transition: transform .5s cubic-bezier(.2, 1.2, .4, 1) .4s; }
+.sprout.open .leaf { transform: none; }
+
+.row { width: min(100% - 64px, 1180px); margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.right .text { grid-column: 2; }
+section { position: relative; background: var(--ground); padding: 150px 0; }
+.edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 76px; fill: var(--ground); }
+.edge .seam { fill: color-mix(in oklab, var(--ground), var(--cream) 16%); }
+.soil .edge, .ochre .edge, .leafy .edge { transform: scaleX(-1); }
+.hero, .agegate { padding: calc(var(--bar) + clamp(0px, 4.5vh, 60px)) 0 0; display: grid; place-items: start center; align-content: start; }
+.hero { min-height: 100vh; min-height: 100svh; }
+.hero-lockup { width: min(92vw, 528px); }
+/* Sits under the first letters, clear of the T, where the main root starts */
+.under { width: max-content; max-width: 83.5%; margin: -4% 0 0 16.5%; }
+.from { font-size: 1.25rem; line-height: 1.25; max-width: 10.4em; margin: 14px 0 0; text-wrap: balance; }
+.when, .agegate h2 { margin: 0; font-size: clamp(2.1rem, 8.4vw, 4rem); line-height: .92; font-weight: 700; letter-spacing: -.035em; color: #fff; }
+
+.band { position: relative; height: 90px; background: var(--ground); }
+#band2 { height: 150px; }
+.part { width: fit-content; }
+.part h2 { font-size: min(clamp(2.3rem, 4vw, 3.5rem), 12vw); margin-bottom: .35em; }
+.art-cultivation { margin-bottom: 72px !important; }
+#updates .row { grid-template-columns: 1.3fr 1fr; }
+#updates h2 { font-size: clamp(3.4rem, 8.6vw, 7.4rem); margin-bottom: .32em; }
+.art { display: block; overflow: visible; width: min(300px, 74%); margin: 0 0 22px -18px; }
+.art .tube { fill: none; stroke: var(--cream); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.art .core { fill: none; stroke: #000; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.art .soil { fill: none; stroke: var(--cream); stroke-width: 4; stroke-linecap: round; }
+
+.ochre a:not(.btn) { color: #fff; }
+.signup { margin-bottom: 1.2em; }
+.signup label { display: block; font-weight: 600; margin-bottom: 4px; }
+.signup div { display: flex; flex-wrap: wrap; gap: 10px; }
+.signup input { flex: 1 1 220px; min-width: 0; padding: 14px 14px 11px; font: inherit; line-height: 1.1; color: #000; background: #fff; border: 2px solid #fff; border-radius: 0; }
+
+.milestones { list-style: none; margin: 0; padding: 0; }
+.milestones li { padding: 20px 0 16px; border-top: 2px solid var(--cream); display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
+.milestones span { color: #fff; font-weight: 600; }
+
+.last { padding-bottom: 190px; }
+
+/* The main root is the ground line here: green above it, black earth below (shape set in roots.js) */
+footer { position: relative; background: var(--ground); padding: 84px 0 56px; font-size: 1.1rem; }
+.earth { position: absolute; inset: 0; width: 100%; height: 100%; fill: #000; }
+footer .row { position: relative; }
+.foot { grid-template-columns: 200px 1fr 1.4fr; gap: 56px; align-items: start; }
+.foot img { margin: -30px 0 0 -14px; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin-bottom: 8px; }
+.foot a { color: #fff; text-decoration: none; }
+.foot a:hover { color: var(--leaf-text); }
+.foot p { max-width: 50ch; }
+.legal { font-size: 1rem; }
+/* Draft builds: wording still to confirm */
+.tbc { border-bottom: 2px dashed #e8c547; }
+
+.agegate { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow: auto; }
+.agegate h2 { margin-bottom: 22px; }
+.agegate .btn { display: block; }
+.agegate[hidden] { display: none; }
+.agegate p { max-width: none; }
+.agegate a { display: block; margin-top: 18px; }
+
+/* Phones: text keeps to the right, the main root runs down the left edge */
+@media (max-width: 760px) {
+  body { font-size: 1.2rem; }
+  .bar { padding: 0 18px; }
+  .bar nav { gap: 18px; font-size: 1.05rem; }
+  .bar nav a:not(.btn):not([href="#about"]) { display: none; }
+  .bar .btn { padding: 11px 16px 8px; font-size: 1.05rem; }
+  .row { display: block; width: auto; margin: 0; padding: 0 22px 0 48px; }
+  .part + .part { margin-top: 90px; }
+  .from { font-size: 1.1rem; max-width: 9.6em; }
+  #updates h2 { font-size: min(4.6rem, 16vw); }
+  section { padding: 96px 0; }
+  .edge { height: 38px; }
+  h2 { font-size: min(2.7rem, 12vw); }
+  .hero { padding-bottom: 0; }
+  .last { padding-bottom: 215px; }
+  footer { padding-top: 70px; }
+  .foot { margin: 0 22px; padding: 0; }
+  .foot img { display: none; } /* the top bar already shows it */
+  .foot ul { margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; }
+  .foot li { margin: 0; }
+  .foot a { display: inline-block; padding: 11px 24px 9px 0; } /* easier to tap */
+  .milestones li { grid-template-columns: 1fr; gap: 0; }
+}
+/* Phones turned sideways */
+@media (max-height: 500px) {
+  .hero, .agegate { padding-top: calc(var(--bar) + 4px); }
+  .hero { padding-bottom: 70px; }
+  .hero-lockup { width: 72svh; }
+  .when, .agegate h2 { font-size: 1.5rem; }
+  .agegate h2 { margin-bottom: 10px; }
+  .agegate .btn, .agegate a { display: inline-block; margin: 0 14px 0 0; }
+  .agegate .btn { padding: 11px 16px 8px; }
+  .agegate .under { max-width: none; }
+  .from { font-size: .95rem; max-width: 7em; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sprout .leaf, .sprout .leaf:first-child, .bar-logo { transition: none; }
+}
